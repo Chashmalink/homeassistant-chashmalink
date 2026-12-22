@@ -1,0 +1,64 @@
+blueprint:
+  name: "חשמלינק: הפעלת מכשיר בשעות ההנחה"
+  description: >-
+    מפעיל מתג כשההנחה מתחילה, אם הסימון "מוכן" דולק. אם ההנחה לא הגיעה עד השעה האחרונה,
+    המכשיר מופעל בכל זאת. הסימון נכבה אחרי ההפעלה.
+  domain: automation
+  homeassistant:
+    min_version: 2026.10.0
+  source_url: https://github.com/Chashmalink/homeassistant-chashmalink/blob/main/blueprints/automation/chashmalink/run_in_discount.yaml
+  input:
+    discount:
+      name: הנחה פעילה
+      selector:
+        entity:
+          filter:
+            - integration: chashmalink
+              domain: binary_sensor
+    ready:
+      name: מוכן להפעלה
+      description: עוזר מסוג מתג (input_boolean) שמדליקים אחרי שממלאים את המכשיר.
+      selector:
+        entity:
+          filter:
+            - domain: input_boolean
+    appliance:
+      name: המתג של המכשיר
+      selector:
+        entity:
+          filter:
+            - domain: switch
+    latest:
+      name: להפעיל לכל המאוחר בשעה
+      default: "06:00:00"
+      selector:
+        time:
+triggers:
+  - trigger: state
+    entity_id: !input discount
+    to: "on"
+  - trigger: state
+    entity_id: !input ready
+    to: "on"
+  - trigger: time
+    at: !input latest
+    id: latest
+conditions:
+  - condition: state
+    entity_id: !input ready
+    state: "on"
+  - condition: or
+    conditions:
+      - condition: state
+        entity_id: !input discount
+        state: "on"
+      - condition: trigger
+        id: latest
+actions:
+  - action: switch.turn_on
+    target:
+      entity_id: !input appliance
+  - action: input_boolean.turn_off
+    target:
+      entity_id: !input ready
+mode: single

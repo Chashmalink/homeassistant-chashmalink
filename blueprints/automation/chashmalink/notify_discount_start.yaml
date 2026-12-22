@@ -1,0 +1,34 @@
+blueprint:
+  name: "חשמלינק: הודעה כשההנחה מתחילה"
+  description: >-
+    שולח הודעה כשמתחילות שעות ההנחה של המסלול. אפשר להוסיף תנאי, למשל שהמדיח מלא.
+  domain: automation
+  homeassistant:
+    min_version: 2026.10.0
+  source_url: https://github.com/Chashmalink/homeassistant-chashmalink/blob/main/blueprints/automation/chashmalink/notify_discount_start.yaml
+  input:
+    discount:
+      name: הנחה פעילה
+      selector:
+        entity:
+          filter:
+            - integration: chashmalink
+              domain: binary_sensor
+    notify:
+      name: לאן לשלוח
+      description: הפעולה שתרוץ, למשל הודעה לטלפון.
+      selector:
+        action:
+    conditions:
+      name: תנאים נוספים
+      default: []
+      selector:
+        condition:
+triggers:
+  - trigger: state
+    entity_id: !input discount
+    from: "off"
+    to: "on"
+conditions: !input conditions
+actions: !input notify
+mode: single

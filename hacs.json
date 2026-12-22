@@ -1,0 +1,6 @@
+{
+  "name": "Chashmalink",
+  "homeassistant": "2026.10.0",
+  "country": ["IL"],
+  "render_readme": true
+}

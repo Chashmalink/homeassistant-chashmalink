@@ -1,0 +1,160 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Electricity supplier",
+        "description": "Who sends your bill?",
+        "data": {
+          "company": "Supplier"
+        }
+      },
+      "plan": {
+        "title": "Your plan",
+        "data": {
+          "plan": "Plan",
+          "since": "On this plan since",
+          "discount_pct": "My discount is different"
+        },
+        "data_description": {
+          "since": "Cost is calculated from this date.",
+          "discount_pct": "Only if your contract states another percentage. The discount hours stay as listed."
+        }
+      },
+      "usage": {
+        "title": "Usage and city",
+        "description": "Both are optional. Without a meter you get only the price.",
+        "data": {
+          "source": "Electricity usage",
+          "city": "City"
+        },
+        "data_description": {
+          "source": "The IEC meter (from the IEC integration) or any whole-home energy sensor.",
+          "city": "To compare with homes in your city. Compared here; the city is never sent."
+        }
+      },
+      "compare": {
+        "title": "Compare plans",
+        "description": "To find the cheapest plan for your usage, Chashmalink needs your usage totals by weekday and hour, the number of hours measured, your current plan and your own discount percentage if you entered one. No name, address or meter number is sent, and nothing is stored.\n\nChashmalink earns a referral fee from some suppliers when a customer switches through it. It does not affect the ranking.",
+        "data": {
+          "compare": "Send the usage totals to Chashmalink to compare"
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Could not reach Chashmalink. Try again in a few minutes.",
+      "already_configured": "This meter is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "What would you like to change?",
+        "menu_options": {
+          "company": "Plan or supplier",
+          "usage": "Usage and city",
+          "compare": "Plan comparison"
+        }
+      },
+      "company": {
+        "title": "Electricity supplier",
+        "description": "Who sends your bill?",
+        "data": {
+          "company": "Supplier"
+        }
+      },
+      "plan": {
+        "title": "Your plan",
+        "description": "To correct a plan, choose again with the same start date.",
+        "data": {
+          "plan": "Plan",
+          "since": "On this plan since",
+          "discount_pct": "My discount is different"
+        },
+        "data_description": {
+          "since": "Cost is calculated from this date.",
+          "discount_pct": "Only if your contract states another percentage. The discount hours stay as listed."
+        }
+      },
+      "usage": {
+        "title": "Usage and city",
+        "description": "Both are optional. Without a meter you get only the price.",
+        "data": {
+          "source": "Electricity usage",
+          "city": "City"
+        },
+        "data_description": {
+          "source": "The IEC meter (from the IEC integration) or any whole-home energy sensor.",
+          "city": "To compare with homes in your city. Compared here; the city is never sent."
+        }
+      },
+      "compare": {
+        "title": "Compare plans",
+        "description": "To find the cheapest plan for your usage, Chashmalink needs your usage totals by weekday and hour, the number of hours measured, your current plan and your own discount percentage if you entered one. No name, address or meter number is sent, and nothing is stored.\n\nChashmalink earns a referral fee from some suppliers when a customer switches through it. It does not affect the ranking.",
+        "data": {
+          "compare": "Send the usage totals to Chashmalink to compare"
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Could not reach Chashmalink. Try again in a few minutes."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "discount_active": {
+        "name": "Discount active"
+      }
+    },
+    "sensor": {
+      "price": {
+        "name": "Electricity price"
+      },
+      "next_discount_start": {
+        "name": "Next discount start"
+      },
+      "discount_end": {
+        "name": "Discount end"
+      },
+      "cost_this_month": {
+        "name": "Cost this month, without fixed charges"
+      },
+      "saved_this_month": {
+        "name": "Saved this month vs the standard price"
+      },
+      "best_plan": {
+        "name": "Cheapest plan"
+      },
+      "best_plan_gap": {
+        "name": "Possible monthly saving"
+      },
+      "city_typical": {
+        "name": "Typical monthly usage in your city"
+      },
+      "national_typical": {
+        "name": "Typical monthly usage in Israel"
+      }
+    }
+  },
+  "issues": {
+    "catalogue_stale": {
+      "title": "The plan list is out of date",
+      "description": "{name}: the plan list could not be downloaded for 30 days. Prices use the last saved data. Check the internet connection."
+    },
+    "update_required": {
+      "title": "Chashmalink needs an update",
+      "description": "{name}: a newer version is needed to keep the figures right. Update it in the Marketplace."
+    },
+    "source_missing": {
+      "title": "The usage data is missing",
+      "description": "{name}: {source} no longer exists, perhaps because the meter was replaced. Choose another one in the integration's settings. Costs already calculated are kept."
+    },
+    "currency": {
+      "title": "The currency is not the shekel",
+      "description": "{name}: Chashmalink prices are in shekels, but Home Assistant uses another currency. Change it in Settings > System > General."
+    },
+    "terms_changed": {
+      "title": "The plan's terms changed",
+      "description": "{name}: the supplier changed the terms it offers new customers. If yours changed too, choose the plan again in the integration's settings, with the date of the change. If not, ignore this message."
+    }
+  }
+}

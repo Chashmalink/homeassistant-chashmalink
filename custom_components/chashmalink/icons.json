@@ -1,0 +1,18 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "discount_active": { "default": "mdi:sale-outline", "state": { "on": "mdi:sale" } }
+    },
+    "sensor": {
+      "price": { "default": "mdi:flash" },
+      "next_discount_start": { "default": "mdi:clock-start" },
+      "discount_end": { "default": "mdi:clock-end" },
+      "cost_this_month": { "default": "mdi:receipt-text-outline" },
+      "saved_this_month": { "default": "mdi:piggy-bank-outline" },
+      "best_plan": { "default": "mdi:trophy-outline" },
+      "best_plan_gap": { "default": "mdi:swap-horizontal" },
+      "city_typical": { "default": "mdi:city" },
+      "national_typical": { "default": "mdi:map-outline" }
+    }
+  }
+}

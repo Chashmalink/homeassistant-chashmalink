@@ -1,0 +1,13 @@
+{
+  "domain": "chashmalink",
+  "name": "Chashmalink",
+  "codeowners": ["@Sinaini"],
+  "config_flow": true,
+  "dependencies": ["recorder"],
+  "documentation": "https://github.com/Chashmalink/homeassistant-chashmalink",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Chashmalink/homeassistant-chashmalink/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}
