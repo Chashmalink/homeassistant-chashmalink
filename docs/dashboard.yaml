@@ -1,0 +1,69 @@
+# לוח מוכן: יוצרים לוח חדש, פותחים את עורך ה-YAML ומדביקים.
+# בסוף הקובץ מחליפים את chashmalink:YOUR_ID_cost בערך שמופיע במאפיין
+# energy_dashboard_statistic של החיישן sensor.chashmalink_cost_this_month.
+views:
+  - title: החשמל שלי
+    type: sections
+    max_columns: 3
+    sections:
+      - cards:
+          - type: heading
+            heading: עכשיו
+            icon: mdi:flash
+          - type: tile
+            entity: sensor.chashmalink_price
+            name: מחיר לקוט"ש
+            color: amber
+            grid_options: { columns: 12 }
+          - type: tile
+            entity: binary_sensor.chashmalink_discount_active
+            name: הנחה פעילה
+            color: green
+          - type: tile
+            entity: sensor.chashmalink_next_discount_start
+            name: ההנחה הבאה
+      - cards:
+          - type: heading
+            heading: החודש
+            icon: mdi:calendar-month
+          - type: tile
+            entity: sensor.chashmalink_cost_this_month
+            name: עלות, ללא תשלומים קבועים
+            color: blue
+            grid_options: { columns: 12 }
+          - type: tile
+            entity: sensor.chashmalink_saved_this_month
+            name: נחסך
+            color: green
+          - type: tile
+            entity: sensor.chashmalink_city_typical
+            name: טיפוסי בעיר
+      - cards:
+          - type: heading
+            heading: האם יש מסלול זול יותר?
+            icon: mdi:trophy-outline
+          - type: tile
+            entity: sensor.chashmalink_best_plan
+            name: המסלול הזול ביותר
+            color: amber
+            grid_options: { columns: 12 }
+          - type: tile
+            entity: sensor.chashmalink_best_plan_gap
+            name: חיסכון נוסף לחודש
+            color: green
+            grid_options: { columns: 12 }
+      - column_span: 3
+        cards:
+          - type: heading
+            heading: עלות יומית
+            icon: mdi:chart-bar
+          - type: statistics-graph
+            chart_type: bar
+            period: day
+            days_to_show: 30
+            stat_types: [change]
+            hide_legend: true
+            entities:
+              - entity: chashmalink:YOUR_ID_cost
+                name: עלות יומית
+            grid_options: { columns: full, rows: 6 }

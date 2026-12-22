@@ -154,6 +154,7 @@ COMPARISON = (
         key="best_plan_gap",
         device_class=SensorDeviceClass.MONETARY,
         native_unit_of_measurement=CURRENCY,
+        suggested_display_precision=0,
         value=lambda _c, s: s.rank["monthly_gap_ils"] if s.rank else None,
         attributes=_gap_attributes,
     ),
