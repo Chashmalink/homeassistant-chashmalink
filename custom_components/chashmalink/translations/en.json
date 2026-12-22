@@ -128,10 +128,10 @@
         "name": "Possible monthly saving"
       },
       "city_typical": {
-        "name": "Typical monthly usage in your city"
+        "name": "Typical home in your city, average month"
       },
       "national_typical": {
-        "name": "Typical monthly usage in Israel"
+        "name": "Typical home in Israel, average month"
       }
     }
   },

@@ -1,10 +1,12 @@
 <div dir="rtl">
 
-![כמה עולה לכם החשמל עכשיו? המחיר אחרי ההנחה שלכם, לכל שעה, בתוך Home Assistant](docs/images/banner.png)
+[![כמה עולה לכם החשמל עכשיו? המחיר אחרי ההנחה שלכם, לכל שעה, בתוך Home Assistant](docs/images/banner.png)](https://www.chashmalink.com/?utm_source=github&utm_medium=readme)
 
 # חשמלינק ל-Home Assistant
 
 כמה עולה לכם החשמל באמת, לפי המסלול שלכם, ישירות ב-Home Assistant.
+
+**[האתר של חשמלינק](https://www.chashmalink.com/?utm_source=github&utm_medium=readme)** · [השוואת מסלולים](https://www.chashmalink.com/plans?utm_source=github&utm_medium=readme) · [דוח צריכה אישי](https://www.chashmalink.com/onboarding?utm_source=github&utm_medium=readme) · [צריכה לפי עיר](https://www.chashmalink.com/insights/consumption-by-city?utm_source=github&utm_medium=readme)
 
 ![לוח Home Assistant עם המחיר עכשיו, העלות החודש, המסלול הזול ביותר וגרף עלות יומית](docs/images/dashboard.png)
 
@@ -17,7 +19,7 @@
 - **עלות לכל שעה** בלוח האנרגיה, גם כשהנתונים מגיעים ממונה חברת החשמל.
 - **עלות וחיסכון החודש.**
 - **המסלול הזול ביותר** לפי הצריכה שלכם. רק אם תאשרו.
-- **צריכה טיפוסית** בעיר שלכם ובארץ.
+- **צריכה של בית טיפוסי** [בעיר שלכם ובארץ](https://www.chashmalink.com/insights/consumption-by-city?utm_source=github&utm_medium=readme), בחודש ממוצע.
 
 בלי חשבון, בלי מפתח ובלי תשלום.
 
@@ -76,6 +78,14 @@
 
 רק אם תאשרו **השוואת מסלולים**, נשלחים סיכום הצריכה לפי יום בשבוע ושעה, מספר השעות שנמדדו, המסלול הנוכחי ואחוז ההנחה אם הזנתם אחר. לא נשלחים שם, כתובת או מספר מונה. הנתונים משמשים רק לחישוב התשובה ולא נשמרים. אפשר לבטל בכל רגע בהגדרות. [מדיניות הפרטיות](https://www.chashmalink.com/privacy)
 
+## עוד באתר חשמלינק
+
+- [דוח צריכה אישי](https://www.chashmalink.com/onboarding?utm_source=github&utm_medium=readme): מעלים את קובץ הצריכה מחברת החשמל ורואים כמה תחסכו בכל מסלול. מתאים גם בלי Home Assistant.
+- [כל מסלולי החשמל](https://www.chashmalink.com/plans?utm_source=github&utm_medium=readme): המחירים, ההנחות ושעות ההנחה של ספקי החשמל.
+- [צריכה לפי עיר](https://www.chashmalink.com/insights/consumption-by-city?utm_source=github&utm_medium=readme): כמה חשמל צורך בית טיפוסי בכל עיר.
+- [האפליקציה לטלפון](https://www.chashmalink.com/app?utm_source=github&utm_medium=readme)
+- [חשמלינק לעוזרי AI](https://www.chashmalink.com/mcp?utm_source=github&utm_medium=readme): שרת MCP פתוח, למי שבונה עם Claude או ChatGPT.
+
 ## כדאי לדעת
 
 - **החשבון יהיה גבוה יותר.** מחושב רק החשמל עצמו, כולל מע"מ. תשלומים קבועים לא כלולים.
@@ -95,7 +105,7 @@
 
 # Chashmalink for Home Assistant
 
-What electricity really costs on your Israeli plan: the current price after your discount, hourly cost for the Energy dashboard (including IEC smart meter data), whether the discount is on now, and, if you agree, the cheapest plan for your usage. No account and no key.
+By [Chashmalink](https://www.chashmalink.com/?utm_source=github&utm_medium=readme), the Israeli electricity plan comparison site. What electricity really costs on your plan: the current price after your discount, hourly cost for the Energy dashboard (including IEC smart meter data), whether the discount is on now, and, if you agree, the cheapest plan for your usage. No account and no key.
 
 ![Setting up the integration](docs/images/setup.gif)
 
@@ -104,6 +114,8 @@ What electricity really costs on your Israeli plan: the current price after your
 **Energy dashboard:** edit your grid consumption, choose "Use an entity tracking the total costs", and pick the Chashmalink statistic ending in `cost`.
 
 **Privacy:** prices and costs are calculated on your system. Only if you turn on plan comparison, usage totals by weekday and hour, the hours measured, your plan and your own discount percentage (if you entered one) are sent. They are used for the answer and not stored.
+
+**On the website** (Hebrew): [compare all plans](https://www.chashmalink.com/plans?utm_source=github&utm_medium=readme), [get a personal report from your IEC file](https://www.chashmalink.com/onboarding?utm_source=github&utm_medium=readme), [usage by city](https://www.chashmalink.com/insights/consumption-by-city?utm_source=github&utm_medium=readme), [mobile app](https://www.chashmalink.com/app?utm_source=github&utm_medium=readme), [MCP server](https://www.chashmalink.com/mcp?utm_source=github&utm_medium=readme).
 
 **Limits:** energy only, VAT included, without fixed charges. Yearly discount caps and discounts that drop after the first year are not applied automatically.
 

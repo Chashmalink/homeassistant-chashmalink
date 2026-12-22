@@ -37,7 +37,7 @@ views:
             color: green
           - type: tile
             entity: sensor.chashmalink_city_typical
-            name: טיפוסי בעיר
+            name: חודש ממוצע בעיר
       - cards:
           - type: heading
             heading: האם יש מסלול זול יותר?

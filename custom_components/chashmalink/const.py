@@ -4,7 +4,7 @@ from datetime import timedelta
 from zoneinfo import ZoneInfo
 
 DOMAIN = "chashmalink"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 BASE_URL = "https://www.chashmalink.com"
 USER_AGENT = f"HomeAssistant-Chashmalink/{VERSION}"
